@@ -6,7 +6,7 @@
 #   ./instalar-plugins.sh rtk headroom     instala só os itens citados
 set -uo pipefail
 
-PADRAO=(godmode claude-mem linkedin impeccable hallmark puppeteer-core task-observer frontend-design atalhos rtk code-review-graph)
+PADRAO=(godmode claude-mem linkedin impeccable hallmark puppeteer-core emil marketing task-observer frontend-design atalhos rtk code-review-graph)
 TUDO=("${PADRAO[@]}" caveman context-mode headroom token-optimizer omniroute)
 RAIZ="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SKILLS="${CLAUDE_CONFIG_DIR:-$HOME/.claude}/skills"
@@ -22,6 +22,8 @@ Conjunto padrão:
   impeccable         plugin: design e auditoria de frontend
   hallmark           plugin: design de páginas sem cara de IA
   puppeteer-core     abre páginas no Chrome; o hallmark usa para conferir o visual
+  emil               3 skills de animação e acabamento de interface
+  marketing          4 skills de texto e conteúdo (posts, pauta, copy, revisão)
   task-observer      skill copiada deste repositório
   frontend-design    skill da Anthropic copiada deste repositório
   atalhos            skill /godmode deste repositório
@@ -63,6 +65,10 @@ instalar() {
         echo "Ele usa o Chrome já instalado. Se não for encontrado, defina CHROME_PATH." ;;
     caveman)         plugin caveman JuliusBrussee/caveman ;;
     context-mode)    plugin context-mode mksglu/context-mode ;;
+    emil)
+      for s in emil-design-eng apple-design improve-animations; do copiar "emil-skills/skills/$s" "$s" || return 1; done ;;
+    marketing)
+      for s in social content-strategy copywriting copy-editing; do copiar "marketingskills/skills/$s" "$s" || return 1; done ;;
     task-observer)   copiar task-observer task-observer ;;
     frontend-design) copiar anthropic-skills/skills/frontend-design frontend-design ;;
     atalhos)         copiar leandro/skills/godmode godmode ;;
