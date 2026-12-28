@@ -77,7 +77,7 @@ instalar() {
           export PATH="$HOME/.local/bin:$PATH"
         fi
       fi
-      rtk init -g --agent claude ;;
+      rtk init -g --agent claude --auto-patch ;;
     code-review-graph)
       precisa uv && uv tool install code-review-graph &&
         echo "Agora rode 'code-review-graph install' dentro de cada projeto." ;;
