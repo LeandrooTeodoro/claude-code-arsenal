@@ -29,6 +29,7 @@ Coleção das skills, agentes e comandos que uso no Claude Code, reunidos num s�
 | [`code-review-graph/`](code-review-graph/) | 7 | — | — | [tirth8205/code-review-graph](https://github.com/tirth8205/code-review-graph) | MIT |
 | [`context-mode/`](context-mode/) | 3 | — | — | [mksglu/context-mode](https://github.com/mksglu/context-mode) | Elastic License 2.0 |
 | [`headroom/`](headroom/) | 1 | — | — | [headroomlabs-ai/headroom](https://github.com/headroomlabs-ai/headroom) | Apache-2.0 |
+| [`hallmark/`](hallmark/) | 1 | — | — | [Nutlope/hallmark](https://github.com/Nutlope/hallmark) | MIT |
 | [`impeccable/`](impeccable/) | 1 | 5 | — | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Apache-2.0 |
 | [`leandro/`](leandro/) | 5 | — | — | Minhas skills próprias | MIT |
 
@@ -58,13 +59,14 @@ Várias destas skills só funcionam com o plugin ou programa por trás delas. O 
 ```bash
 ./instalar-plugins.sh                # lista os itens
 ./instalar-plugins.sh padrao         # conjunto padrão
+./instalar-plugins.sh tudo           # padrão + opcionais
 ./instalar-plugins.sh context-mode   # só um item
 ```
 
 Os plugins rodam hooks de terceiros em toda sessão, então leia o repositório de cada um antes. Alguns enviam estatísticas de uso por padrão (claude-mem, headroom, CLI do caveman); o README de cada projeto explica como desligar.
 
 - **Economia de tokens:** `rtk`, `context-mode`, `headroom` e `caveman` se sobrepõem. Comece com um e compare.
-- **Só ferramenta, sem skill copiada:** [rtk](https://github.com/rtk-ai/rtk) (Apache-2.0) e [claude-token-optimizer](https://github.com/nadimtuhin/claude-token-optimizer) (MIT).
+- **Só ferramenta, sem skill copiada:** [rtk](https://github.com/rtk-ai/rtk) (Apache-2.0), [claude-token-optimizer](https://github.com/nadimtuhin/claude-token-optimizer) (MIT) e [puppeteer-core](https://github.com/puppeteer/puppeteer) (Apache-2.0), que o `hallmark` usa para conferir páginas no Chrome.
 - **`godmode` e `superpowers`** disputam o início de cada conversa. Deixe só um ativo.
 
 ### Comandos de revisão
